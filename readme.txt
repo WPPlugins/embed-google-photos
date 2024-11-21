@@ -1,10 +1,10 @@
-=== Embed Google Photos ===
-Contributors:abuhayat,bplugins, btechnologies
+=== Gallery For Google Photos ===
+Contributors:abuhayat, bplugins, btechnologies
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, photos, google photos, gallery, Gutenberg block
-Requires at least: 5.0+
+Requires at least: 6.5+
 Tested up to: 6.7
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -116,6 +116,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.0.5 - 21 Nov,24 =
+* Trademark issues solved
+
 = 1.0.4 - 9 Oct, 2024 =
 * Solved the problem where album list images were not found.
 
@@ -133,6 +136,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.0.5 - 21 Nov,24 =
+* Trademark issues solved
 
 = 1.0.4 - 9 Oct, 2024 =
 * Solved the problem where album list images were not found.
