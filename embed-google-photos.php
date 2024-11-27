@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Gallery For Google Photos
  * Description: Embed stunning Google Photos galleries directly into your WordPress site with the Google Photos Block plugin.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv3
@@ -14,15 +14,7 @@
 if (!defined('ABSPATH')) {exit;}
 
 // Constant
-if ('localhost' === $_SERVER['HTTP_HOST']) {
-    $plugin_version = time();
-} else {
-    $plugin_version = '1.0.5';
-
-}
-define('BPGPB_PLUGIN_VERSION', $plugin_version);
-
-// define('BPGPB_PLUGIN_VERSION', 'localhost' === $_SERVER['HTTP_HOST']  time() : '1.0.0');
+define( 'BPGPB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.6' );
 define('BPGPB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
 
 // Google Photos Block
@@ -117,8 +109,8 @@ class bpgpb_GooglePhotos
 
         wp_register_style('bpgpb-google-photos-style', plugins_url('dist/style.css', __FILE__), ['fancyapps'], BPGPB_PLUGIN_VERSION);
 
-        wp_register_script('fancyapps', BPGPB_ASSETS_DIR . 'js/fancyapps.min.js', [], '5.0');
-        wp_register_script('bpgpb-google-photos-script', plugins_url('dist/script.js', __FILE__), ['react', 'react-dom', 'fancyapps'], BPGPB_PLUGIN_VERSION);
+        wp_register_script('fancyapps', BPGPB_ASSETS_DIR . 'js/fancyapps.min.js', [], '5.0', true);
+        wp_register_script('bpgpb-google-photos-script', plugins_url('dist/script.js', __FILE__), ['react', 'react-dom', 'fancyapps'], BPGPB_PLUGIN_VERSION, true);
     }
 
     public function onInit()

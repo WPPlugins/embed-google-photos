@@ -3,8 +3,8 @@ Contributors:abuhayat, bplugins, btechnologies
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, photos, google photos, gallery, Gutenberg block
 Requires at least: 6.5+
-Tested up to: 6.7
-Stable tag: 1.0.5
+Tested up to: 6.7.1
+Stable tag: 1.0.6
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -116,6 +116,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.0.6 - 27 Nov, 2024 =
+* No publicly documented resource for your compressed content
+* Undocumented use of a 3rd Party / external service
+
 = 1.0.5 - 21 Nov,24 =
 * Trademark issues solved
 
@@ -137,6 +141,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Upgrade Notice ==
 
+= 1.0.6 - 27 Nov, 2024 =
+* No publicly documented resource for your compressed content
+* Undocumented use of a 3rd Party / external service
+
 = 1.0.5 - 21 Nov,24 =
 * Trademark issues solved
 
@@ -154,3 +162,41 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 1.0.0 =
 * Initial Release
+
+
+== External Service Integration ==
+
+= Service Name: fancyapps.min.js =
+- Docs Link https://fancyapps.com/fancybox/getting-started/
+
+== External Link ==
+
+* We have obtained user permission from Google through this link.
+https://api.bplugins.com/wp-json/google-photos/v1/refresh-token?refresh_token=
+
+* Authorization state used for tokens
+https://api.bplugins.com/wp-json/google-photos/v1/get-token?state=
+
+* Display the popup authorization modal and generate a unique state.
+https://api.bplugins.com/google-photos-auth/?state=
+
+* Get Google Album photos used in this API.  
+https://photoslibrary.googleapis.com/v1/albums
+
+* Get Google Album single photos in this API.
+https://photoslibrary.googleapis.com/v1/albums/id
+
+* Get All Google photos in this API.
+https://photoslibrary.googleapis.com/v1/mediaItems:search
+
+== Developer Notes ==
+
+* Images are popup and slide using this file
+embed-google-photos/assets/js/fancyapps.min.css
+embed-google-photos/assets/js/fancyapps.min.js
+
+Public source code GitHub link for review, study, and contribute.
+
+https://github.com/bPlugins/Embed-Google-Photos
+
+For more information on how to contribute to this plugin, please visit our GitHub repository.
