@@ -2,35 +2,35 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gallery For Google Photos 1.0.6\n"
+"Project-Id-Version: Gallery For Google Photos 1.0.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/embed-google-photos\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-11-27T08:24:16+00:00\n"
+"POT-Creation-Date: 2024-12-08T08:23:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.10.0\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: embed-google-photos\n"
 
 #. Plugin Name of the plugin
-#: D:\wda-alamin\www\wordpress\wp-content\plugins\embed-google-photos\embed-google-photos.php
+#: embed-google-photos.php
 msgid "Gallery For Google Photos"
 msgstr ""
 
 #. Description of the plugin
-#: D:\wda-alamin\www\wordpress\wp-content\plugins\embed-google-photos\embed-google-photos.php
+#: embed-google-photos.php
 msgid "Embed stunning Google Photos galleries directly into your WordPress site with the Google Photos Block plugin."
 msgstr ""
 
 #. Author of the plugin
-#: D:\wda-alamin\www\wordpress\wp-content\plugins\embed-google-photos\embed-google-photos.php
+#: embed-google-photos.php
 msgid "bPlugins"
 msgstr ""
 
 #. Author URI of the plugin
-#: D:\wda-alamin\www\wordpress\wp-content\plugins\embed-google-photos\embed-google-photos.php
+#: embed-google-photos.php
 msgid "http://bplugins.com"
 msgstr ""
 
@@ -203,37 +203,37 @@ msgstr ""
 
 #: dist/editor.js:1
 #: dist/editor.js:16051
-#: dist/editor.js:16219
+#: dist/editor.js:16218
 msgid "Authorization"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:16216
+#: dist/editor.js:16215
 msgid "Google Photos Block"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:16218
+#: dist/editor.js:16217
 msgid "Google Photos"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:16223
+#: dist/editor.js:16222
 msgid "Client ID"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:16224
+#: dist/editor.js:16223
 msgid "Help"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:16227
+#: dist/editor.js:16226
 msgid "Client Secret"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:16229
+#: dist/editor.js:16228
 msgid "Refresh Token"
 msgstr ""
 

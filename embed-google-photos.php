@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Gallery For Google Photos
  * Description: Embed stunning Google Photos galleries directly into your WordPress site with the Google Photos Block plugin.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv3
@@ -14,7 +14,7 @@
 if (!defined('ABSPATH')) {exit;}
 
 // Constant
-define( 'BPGPB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.6' );
+define( 'BPGPB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.7' );
 define('BPGPB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
 
 // Google Photos Block
