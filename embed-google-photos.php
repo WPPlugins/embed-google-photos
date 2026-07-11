@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Gallery For Google Photos
  * Description: Embed stunning Google Photos galleries directly into your WordPress site with the Google Photos Block plugin.
- * Version: 1.0.8
+ * Version: 1.0.9
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv3
@@ -13,80 +13,45 @@
 // ABS PATH
 if (!defined('ABSPATH')) {exit;}
 
-// Constant
-define( 'BPGPB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.8' );
-define('BPGPB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
+class bpgpb_Embed_Google_Photos {
+    public static $instance;
 
-
-require_once plugin_dir_path(__FILE__) . '/GoogleAPI/google-api.php';
-require_once plugin_dir_path(__FILE__) . '/GoogleAPI/GooglePhotos.php';
-
-// Google Photos Block
-class bpgpb_GooglePhotos
-{
-    public function __construct()
+    private function __construct()
     {
+        $this->load_classes();
+        $this->constants_defined();
+
         add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
         add_action('init', [$this, 'onInit']);
-        // add_action('admin_init', [$this, 'registerBPGPBSetting']);
-        // add_action('rest_api_init', [$this, 'registerBPGPBSetting']);
     }
 
-    // public function registerBPGPBSetting()
-    // {
-    //     // register_setting('bpgpb-google-photos', 'bpgpb-google-photos', array(
-    //     //     'show_in_rest' => array(
-    //     //         'name' => 'bpgpb-google-photos',
-    //     //         'schema' => array(
-    //     //             'type' => 'string',
-    //     //         ),
-    //     //     ),
-    //     //     'type' => 'string',
-    //     //     'default' => '{}',
-    //     //     'sanitize_callback' => 'sanitize_text_field',
-    //     // ));
+    public static function get_instance() {
+        if(self::$instance) {
+            return self::$instance;
+        }
 
-    //     // $token = $this->get_latest_token();
-    //     // localize convert
-    //     // register_setting('ajax_info', 'ajax_info', array(
-    //     //     'show_in_rest' => array(
-    //     //         'name' => 'ajax_info',
-    //     //         'schema' => array(
-    //     //             'type' => 'string',
-    //     //         ),
-    //     //     ),
-    //     //     'type' => 'string',
-    //     //     'default' => wp_json_encode(['nonce' => wp_create_nonce('wp_ajax'), 'token' => $token]),
-    //     //     'sanitize_callback' => 'sanitize_text_field',
-    //     // ));
-    // }
+        self::$instance = new self();
+        return self::$instance;
+    }
 
-    // public function get_latest_token()
-    // {
-    //     $token = json_decode(get_option('bpgpb-google-photos'), true);
-    //     $is_not_expired = get_transient('bpgpb_expireTime');
-    //     if (!$is_not_expired && isset($token['refresh_token']) && $token['refresh_token'] != '') {
-    //         $response = wp_remote_get("https://api.bplugins.com/wp-json/google-photos/v1/refresh-token?refresh_token=" . $token['refresh_token'].'&time='.time());
-    //         $new_token = json_decode(wp_remote_retrieve_body($response), true);
-    //         if (isset($new_token['access_token'])) {
-    //             $token['access_token'] = $new_token['access_token'];
-    //             // update_option('bpgpb_accessToken', $token);
-    //             update_option('bpgpb-google-photos', wp_json_encode($token));
-    //             set_transient('bpgpb_expireTime', 3500, 3500);
-    //         }
-    //     }
-    //     return $token;
-    // }
+    public function constants_defined() {
+        // Constant
+        define( 'BPGPB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.9' );
+        define('BPGPB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
+    }
 
+    public function load_classes () {
+        require_once plugin_dir_path(__FILE__) . '/GoogleAPI/google-api.php';
+        require_once plugin_dir_path(__FILE__) . '/GoogleAPI/GooglePhotos.php';
+    }
 
     public function enqueueBlockAssets()
     {
         wp_register_style('fancyapps', BPGPB_ASSETS_DIR . 'css/fancyapps.min.css', [], '5.0');
-
         wp_register_style('bpgpb-google-photos-style', plugins_url('dist/style.css', __FILE__), ['fancyapps'], BPGPB_PLUGIN_VERSION);
 
         wp_register_script('fancyapps', BPGPB_ASSETS_DIR . 'js/fancyapps.min.js', [], '5.0', true);
-        wp_register_script('bpgpb-google-photos-script', plugins_url('dist/script.js', __FILE__), ['react', 'react-dom', 'fancyapps'], BPGPB_PLUGIN_VERSION, true);
+        wp_register_script('bpgpb-google-photos-script', plugins_url('dist/script.js', __FILE__), ['react', 'react-dom', 'wp-util', 'fancyapps'], BPGPB_PLUGIN_VERSION, true);
     }
 
     public function onInit()
@@ -116,16 +81,9 @@ class bpgpb_GooglePhotos
         $token = $google_photos->get_client_token();
 
         ob_start();?>
-		<div class='<?php echo esc_attr($BPGPBBlockClassName); ?>' id='BPGPBBlockDirectory-<?php echo esc_attr($cId) ?>' data-attributes='<?php echo esc_attr(wp_json_encode($attributes)); ?>' data-info='<?php echo esc_attr(wp_json_encode(['nonce' => wp_create_nonce('wp_ajax'), 'token' => $token])); ?>'></div>
+		<div class='<?php echo esc_attr($BPGPBBlockClassName); ?>' id='BPGPBBlockDirectory-<?php echo esc_attr($cId) ?>' data-attributes='<?php echo esc_attr(wp_json_encode($attributes)); ?>' data-info='<?php echo esc_attr(wp_json_encode(['nonce' => wp_create_nonce('wp_rest'), 'token' => $token])); ?>'></div>
 
 		<?php return ob_get_clean();
     } // Render
 }
-new bpgpb_GooglePhotos();
-
-// add_action('wp_footer', function(){
-//     $google_photos = new GooglePhotos();
-
-//         $token = $google_photos->get_client_token();
-//         var_dump($token);
-// });
+bpgpb_Embed_Google_Photos::get_instance();
