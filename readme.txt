@@ -21,10 +21,10 @@ https://www.youtube.com/watch?v=3-hGZiDSo1g
 
 [Gallery for Google Photos](https://bplugins.com/products/embed-google-photos/) publishes your Google Photos library without coding. Choose a layout, set responsive columns, add captions and hover effects, and open photos in a full-screen lightbox with video playback. Because the photos you pick are copied into your own Media Library, your galleries keep working even after your Google session expires. You can also add a whole shared album by pasting its link, with no Google keys needed, and keep its photos on Google Photos so they use no space on your server.
 
-Use it for photography portfolios, travel blogs, event recaps, real-estate listings, or client galleries. It works with any WordPress theme.
+Use it for photography portfolios, travel blogs, event recaps, real-estate listings, or client galleries. It works with any WordPress theme. 
 
 === Key Features – Free Version ===
- 
+
 **Import & Connection**
 
 - **Photo & Video Import**: Import from Google Photos with the official Photos Picker.
