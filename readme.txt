@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, photos, google photos, gallery, album
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -13,7 +13,7 @@ Import Google Photos or paste a shared album link, and show them as responsive g
 
 == Description ==
 
-**Import photos and videos from your Google Photos account and show them as responsive grid, masonry, carousel, and story galleries. Pick your media with Google's official Photos Picker, save it to your own Media Library, then design the gallery in the block editor — block or shortcode.** 
+**Import photos and videos from your Google Photos account and show them as responsive grid, masonry, carousel, and story galleries. Pick your media with Google's official Photos Picker, save it to your own Media Library, then design the gallery in the block editor — block or shortcode.**
 
 [Gallery for Google Photos](https://bplugins.com/products/embed-google-photos/) | [Documentation](https://bplugins.com/docs/embed-google-photos/getting-started/) | [Pricing](https://bplugins.com/products/embed-google-photos/pricing/) | [Support](https://bplugins.com/support/) | [Demo](https://bplugins.com/products/embed-google-photos/#demos)
 
@@ -24,7 +24,7 @@ https://www.youtube.com/watch?v=3-hGZiDSo1g
 Use it for photography portfolios, travel blogs, event recaps, real-estate listings, or client galleries. It works with any WordPress theme.
 
 === Key Features – Free Version ===
-
+ 
 **Import & Connection**
 
 - **Photo & Video Import**: Import from Google Photos with the official Photos Picker.
@@ -86,7 +86,7 @@ Use it for photography portfolios, travel blogs, event recaps, real-estate listi
 - **Custom Button Text**: Set your own "Load More" label.
 - **Button Styling**: Color, typography, border, and padding.
 
-**Performance & SEO** 
+**Performance & SEO**
 
 - **Lazy Loading**: Blur / low-res placeholders make the page feel instant.
 - **Responsive Images**: srcset so browsers fetch the right size: faster loads, less bandwidth.
@@ -310,6 +310,10 @@ Please report security bugs found in the source code of the Gallery for Google P
 
 == Changelog ==
 
+= 1.3.2 - 17 November, 2026 =
+* New: Added Black Friday / Cyber Monday promotional banner and dashboard notifications.
+* Update: Added Black Friday special discount action link and UI enhancements.
+
 = 1.3.1 - 18 October, 2026 =
 * New: Gallery Templates – 30 ready-made gallery templates (13 Free, 17 Pro) in the editor toolbar. Pro templates are locked in the free version.
 * New: Add a shared Google Photos album to a gallery. Paste the album link and click Save & Sync — no Google Client ID or Client Secret needed.
@@ -385,6 +389,9 @@ Please report security bugs found in the source code of the Gallery for Google P
 
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+Upgrade to 1.3.2 for Black Friday promotions and latest UI improvements.
 
 = 1.3.1 - 18 October, 2026 =
 * Add a shared Google Photos album without a Client ID or Client Secret, and keep its photos on Google to save server space.
